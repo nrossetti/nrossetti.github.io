@@ -1,0 +1,13 @@
+---
+layout: page
+title: Projects
+permalink: /projects/
+---
+{% for project in site.projects %}
+<article>
+  <h2><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h2>
+  {% if project.description %}<p>{{ project.description | escape }}</p>{% endif %}
+</article>
+{% else %}
+<p>Projects coming soon.</p>
+{% endfor %}

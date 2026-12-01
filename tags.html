@@ -1,0 +1,18 @@
+---
+layout: page
+title: Tags
+permalink: /tags/
+---
+{% assign sorted_tags = site.tags | sort %}
+{% for entry in sorted_tags %}
+<section id="{{ entry[0] | slugify }}">
+  <h2>{{ entry[0] | escape }}</h2>
+  <ul>
+    {% for post in entry[1] %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <span class="meta">— {{ post.date | date: "%b %-d, %Y" }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<p>Tags will appear here as posts are published.</p>
+{% endfor %}
