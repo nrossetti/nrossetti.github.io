@@ -1,0 +1,37 @@
+title: Nick Rossetti
+description: Notes on code, projects, and things I'm learning.
+url: "https://nrossetti.com"
+baseurl: ""
+timezone: America/New_York
+markdown: kramdown
+highlighter: rouge
+permalink: /blog/:year/:month/:day/:title/
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: page
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - snake/node_modules
+  - snake/package.json
+  - snake/package-lock.json
+  - snake/src

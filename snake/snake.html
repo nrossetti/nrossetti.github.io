@@ -3,15 +3,14 @@
 
 <head>
   <meta charset="utf-8">
-  <title></title>
+  <title>Snake — Nick Rossetti</title>
   <meta name="description" content="Simple snake game in vanilla JS">
   <meta name="author" content="Nicholas Rossetti">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="./../favicon.ico" />
 
-  <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
-  <!--<script src="./src/index.js"></script>-->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script>
     window.requestAnimationFrame = function () {
       return window.requestAnimationFrame || window.webkitRequestAnimationFrame ||
@@ -28,7 +27,7 @@
   </div>
   <div class="container">
     <div class="imgwrap">
-      <img src='./img/nokia.png' />
+      <img src='./img/nokia.png' alt='Nokia 3310 phone' />
       <canvas id="canvas" autofocus="autofocus"></canvas>
       <div id="scoreboard">
         <span id="score">000</span>
