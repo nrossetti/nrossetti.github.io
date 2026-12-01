@@ -52,4 +52,4 @@ Edit `about.md` for your bio. For another standalone page, add a `.md` file at t
 - `CNAME`: custom domain; keep this when publishing.
 - `snake/`: existing game, served at `/snake/snake.html`.
 
-The blog uses only `assets/css/main.css` and `favicon.ico`; unused legacy homepage assets have been removed. The Snake game is independent of the blog and retains its existing source and bundled JavaScript. Its Browserify dependencies are only needed when changing the game, never for writing or publishing posts.
+The blog uses only `assets/css/main.css` and `favicon.ico`; unused legacy homepage assets have been removed. The Snake game is independent of the blog and retains its existing source and bundled JavaScript. Its esbuild development dependency is only needed when changing the game, never for writing or publishing posts. To rebuild the game, run `npm ci` followed by `npm run build` inside `snake/`, then commit the updated `bundle.js`.
