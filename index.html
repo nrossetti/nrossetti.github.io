@@ -1,15 +1,18 @@
 ---
 layout: default
 ---
-<h1>Blog</h1>
-<p>{{ site.description | escape }}</p>
-{% for post in site.posts %}
-<article class="post-summary">
-  <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
-  <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
-  {% include tags.html tags=post.tags %}
-  {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
-</article>
-{% else %}
-<p>No posts yet. Check back soon.</p>
-{% endfor %}
+<section class="home-intro">
+  <h1>Welcome to my personal slice of the internet.</h1>
+  <p>I'm Nick. This is a home for my hardware and software projects, things I'm working on, and notes along the way.</p>
+  <p>Read the <a href="{{ '/blog/' | relative_url }}">blog</a>, browse my <a href="{{ '/projects/' | relative_url }}">projects</a>, or find out <a href="{{ '/about/' | relative_url }}">a little about me</a>.</p>
+</section>
+{% assign latest = site.posts.first %}
+{% if latest %}
+<section class="latest-post" aria-labelledby="latest-heading">
+  <h2 id="latest-heading">Latest post</h2>
+  <h3><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h3>
+  <p class="meta"><time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%B %-d, %Y" }}</time></p>
+  <p>{{ latest.description | default: latest.excerpt | strip_html | truncatewords: 35 | escape }}</p>
+  <p><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
+</section>
+{% endif %}

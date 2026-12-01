@@ -1,0 +1,31 @@
+<aside class="blog-sidebar" aria-label="Blog archive">
+  <h2>Archive</h2>
+  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in years %}
+  <details{% if forloop.first %} open{% endif %}>
+    <summary>{{ year.name }} <span class="meta">({{ year.items.size }})</span></summary>
+    {% assign months = year.items | group_by_exp: "post", "post.date | date: '%B'" %}
+    {% for month in months %}
+    <details class="archive-month"{% if forloop.first %} open{% endif %}>
+      <summary>{{ month.name }} <span class="meta">({{ month.items.size }})</span></summary>
+      <ul>
+        {% for post in month.items %}
+        <li><a href="{{ post.url | relative_url }}"{% if page.url == post.url %} aria-current="page"{% endif %}>{{ post.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endfor %}
+  </details>
+  {% else %}
+  <p class="meta">Posts will appear here as they're published.</p>
+  {% endfor %}
+  {% if site.tags.size > 0 %}
+  <h2>Tags</h2>
+  {% assign sorted_tags = site.tags | sort %}
+  <ul class="archive-tags">
+    {% for tag in sorted_tags %}
+    <li><a href="{{ '/tags/' | relative_url }}#{{ tag[0] | slugify }}">{{ tag[0] | escape }}</a> <span class="meta">({{ tag[1].size }})</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</aside>
