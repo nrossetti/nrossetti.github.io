@@ -20,6 +20,7 @@ defaults:
       type: posts
     values:
       layout: post
+      section: blog
   - scope:
       path: ""
       type: projects
@@ -35,3 +36,8 @@ exclude:
   - snake/package.json
   - snake/package-lock.json
   - snake/src
+
+plugins:
+  - jekyll-paginate
+paginate: 10
+paginate_path: "/blog/page:num/"

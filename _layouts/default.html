@@ -10,12 +10,13 @@
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
-<body>
+<body{% if page.section == "blog" %} class="blog-site"{% endif %}>
   <a class="skip-link" href="#content">Skip to content</a>
   <header>
     <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
     <nav aria-label="Main navigation">
-      <a href="{{ '/' | relative_url }}">Blog</a>
+      <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.section == "blog" %} aria-current="page"{% endif %}>Blog</a>
       <a href="{{ '/tags/' | relative_url }}">Tags</a>
       <a href="{{ '/projects/' | relative_url }}">Projects</a>
       <a href="{{ '/about/' | relative_url }}">About</a>

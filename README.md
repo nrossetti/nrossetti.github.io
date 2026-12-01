@@ -26,7 +26,7 @@ description: "An optional short summary for the homepage."
 Write Markdown here.
 ```
 
-Tags automatically appear on posts and on `/tags/`; no separate tag files or manual lists needed. Reuse the same lowercase, hyphenated tag names (such as `aoc-2026`) consistently. The homepage lists posts newest first.
+Tags automatically appear on posts and on `/tags/`; no separate tag files or manual lists needed. Reuse the same lowercase, hyphenated tag names (such as `aoc-2026`) consistently. The homepage shows the latest post. `/blog/` lists posts newest first, 10 per page, with links to older/newer pages. A collapsible year/month archive and tag list appear beside blog listings and individual posts, and below them on narrow screens. These lists update automatically.
 
 Use fenced code blocks with a language name for code highlighting:
 

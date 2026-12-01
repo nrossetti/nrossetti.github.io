@@ -1,0 +1,25 @@
+---
+layout: blog
+title: Blog
+section: blog
+---
+<h1>Blog</h1>
+<p class="meta">Projects, notes, and things I'm figuring out.</p>
+{% for post in paginator.posts %}
+<article class="post-summary">
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+  <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+  {% include tags.html tags=post.tags %}
+  <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 50 | escape }}</p>
+  <a href="{{ post.url | relative_url }}">Read post</a>
+</article>
+{% else %}
+<p>No posts yet. Check back soon.</p>
+{% endfor %}
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="Blog pages">
+  {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}" rel="prev">Newer posts</a>{% endif %}
+  <span class="meta">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+  {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}" rel="next">Older posts</a>{% endif %}
+</nav>
+{% endif %}
