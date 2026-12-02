@@ -48,7 +48,8 @@ Edit `about.md` for your bio. For another standalone page, add a `.md` file at t
 
 - `_config.yml`: site title, URL, default layouts, and project collection.
 - `_layouts/` and `_includes/`: shared HTML.
-- `assets/css/main.css`: site styles, including system dark mode.
+- `assets/css/main.css`: site styles: warm paper palette, fixed header/footer, and responsive content scrolling.
+- `assets/fonts/`: self-hosted IBM Plex Mono and its SIL Open Font License.
 - `CNAME`: custom domain; keep this when publishing.
 - `snake/`: existing game, served at `/snake/snake.html`.
 

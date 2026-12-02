@@ -12,7 +12,14 @@ layout: default
   <h2 id="latest-heading">Latest post</h2>
   <h3><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h3>
   <p class="meta"><time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%B %-d, %Y" }}</time></p>
-  <p>{{ latest.description | default: latest.excerpt | strip_html | truncatewords: 35 | escape }}</p>
   <p><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
+</section>
+{% endif %}
+{% assign featured_project = site.projects.first %}
+{% if featured_project %}
+<section class="home-project" aria-labelledby="project-heading">
+  <h2 id="project-heading">From the projects</h2>
+  <h3><a href="{{ featured_project.url | relative_url }}">{{ featured_project.title | escape }}</a></h3>
+  <p>{{ featured_project.description | escape }}</p>
 </section>
 {% endif %}
